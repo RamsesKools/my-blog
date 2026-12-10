@@ -61,7 +61,7 @@ But the developers have also been working on going completely hands-free, like e
 - **Resuming music.** My music pauses when I start talking, but it doesn't resume afterwards.
 - **Headphones stuck in call mode.** Quite often my headphones stay in the mode they switch to when the mic is in use. Quickly starting and stopping a transcription wakes them up, and they switch back to stereo.
 
-Both are probably more about my laptop and setup than about OpenSuperWhisper, but there's still some room for improvement.
+Both are probably more about my laptop or headphone setup than about OpenSuperWhisper, but it would be great if this would also just work!
 
 ## Try it
 
