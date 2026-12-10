@@ -8,7 +8,7 @@ tags:
 
 # <img src="/assets/opensuperwhisper.png" alt="OpenSuperWhisper logo" style="height:1.2em; vertical-align:middle; display:inline;"> OpenSuperWhisper
 
-[OpenSuperWhisper](https://github.com/my-monkeys/OpenSuperWhisper) is a free, open-source dictation app for macOS that can run completely locally.
+[OpenSuperWhisper](https://opensuperwhisper.com/) is a free, open-source dictation app for macOS that can run completely locally.
 Hold a shortcut, start talking, let go, and your words appear wherever you were typing.
 
 <!-- more -->
