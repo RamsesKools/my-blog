@@ -35,13 +35,10 @@ So far I didn't quite like the options:
 ## How it works
 
 ```mermaid
-flowchart TD
-    A["Hold shortcut and speak"] --> B["Transcribe locally<br/>(Parakeet or Whisper)"]
-    B --> C["Apply custom dictionary<br/><i>optional</i>"]
-    C --> D["Remove filler words<br/><i>optional</i>"]
-    D --> E["Clean up and restyle with a local LLM<br/><i>optional</i>"]
-    E --> F["Expand snippets<br/><i>optional</i>"]
-    F --> G["Text appears in your app"]
+flowchart LR
+    A["Transcribe"] --> B["Dictionary<br/><i>optional</i>"]
+    B --> C["Remove fillers<br/><i>optional</i>"]
+    C --> D["AI Cleanup<br/><i>optional</i>"]
 ```
 
 ## Hands off, or not
