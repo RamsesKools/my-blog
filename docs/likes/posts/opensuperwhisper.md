@@ -43,10 +43,10 @@ flowchart LR
 ```
 
 - **Transcribe:** a speech model like Parakeet or Whisper turns your voice into text. I use Parakeet Ultra.
-- **Dictionary:** gets names and jargon spelled right.
-- **Remove fillers:** strips the "ums" and "uhs".
-- **AI Cleanup:** a language model fixes punctuation and casing, and applies your writing style. I use Qwen2.5 7B.
-- **Expand snippets:** say a short phrase like "my email", and it types out the full text you saved for it.
+- **Dictionary:** no AI, just case-insensitive find and replace on whole words. You tell it that `git hub` should be written as `GitHub`, and it swaps every match. Regex rules work too.
+- **Remove fillers:** a regex that deletes a fixed list of words. The English one is `\b(um|uh|uh huh|er|ah|hmm|mm)\b,?\s*`, and you can edit it.
+- **AI Cleanup:** the text goes to a language model, along with instructions to fix punctuation, casing, and style. I use Qwen2.5 7B.
+- **Expand snippets:** find and replace again. A trigger phrase like "my email" gets swapped for the text you saved. It runs last, so the AI can't rewrite it.
 
 Both models can run locally.
 I use this setup on my M5 and M1 MacBooks without much latency, though Qwen sometimes has a cold start on the first dictation.
