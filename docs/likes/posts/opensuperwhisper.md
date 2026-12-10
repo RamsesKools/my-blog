@@ -39,7 +39,17 @@ flowchart LR
     A["Transcribe"] --> B["Dictionary<br/><i>optional</i>"]
     B --> C["Remove fillers<br/><i>optional</i>"]
     C --> D["AI Cleanup<br/><i>optional</i>"]
+    D --> E["Expand snippets<br/><i>optional</i>"]
 ```
+
+- **Transcribe:** a speech model like Parakeet or Whisper turns your voice into text. I use Parakeet Ultra.
+- **Dictionary:** gets names and jargon spelled right.
+- **Remove fillers:** strips the "ums" and "uhs".
+- **AI Cleanup:** a language model fixes punctuation and casing, and applies your writing style. I use Qwen2.5 7B.
+- **Expand snippets:** say a short phrase like "my email", and it types out the full text you saved for it.
+
+Both models can run locally.
+I use this setup on my M5 and M1 MacBooks without much latency, though Qwen sometimes has a cold start on the first dictation.
 
 ## Hands off, or not
 
