@@ -97,6 +97,15 @@ Every post and page that should get a hover-card preview needs a `<!-- more -->`
 
 Always check the rendered hover preview locally before publishing: run `uv run mkdocs serve`, hover an internal link to the new post/page, and confirm the card looks right (not overflowing, nothing look broken).
 
+### Title logos
+
+Where possible, give every post an inline logo in its title, especially under `docs/likes/posts/`.
+Use the official logo, store it in `docs/assets/`, and follow this pattern:
+
+```markdown
+# <img src="/assets/<name>.png" alt="<Name> logo" style="height:1em; vertical-align:middle; display:inline;"> <Name>
+```
+
 ### Adding a "like"
 
 Create a Markdown file under `docs/likes/posts/` with frontmatter that includes `date:` and `tags:` (e.g. `Tools`, `People`, `Products`, `Websites`, `Movies`). Tags drive the tag-cloud filter on `docs/likes/index.md` — no separate registration step needed, any tag used on a post automatically appears in the cloud.
