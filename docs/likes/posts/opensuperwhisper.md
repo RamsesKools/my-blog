@@ -69,4 +69,6 @@ Both are probably more about my laptop and setup than about OpenSuperWhisper, bu
 brew install --cask my-monkeys/tap/openmonkeywhisper
 ```
 
+I've added it to the Brewfile I use for [[computer-setup|my computer setup]], so every new laptop gets it automatically.
+
 This is [My-Monkey's community fork](https://github.com/my-monkeys/OpenSuperWhisper) of [Starmel's original OpenSuperWhisper](https://github.com/Starmel/OpenSuperWhisper).
