@@ -36,10 +36,10 @@ So far I didn't quite like the options:
 
 ```mermaid
 flowchart LR
-    A["Transcribe"] --> B["Dictionary<br/><i>optional</i>"]
-    B --> C["Remove fillers<br/><i>optional</i>"]
-    C --> D["AI Cleanup<br/><i>optional</i>"]
-    D --> E["Expand snippets<br/><i>optional</i>"]
+    A["<b>Transcribe</b>"] --> B["<b>Dictionary<br/><i>optional</i></b>"]
+    B --> C["<b>Remove fillers<br/><i>optional</i></b>"]
+    C --> D["<b>AI Cleanup<br/><i>optional</i></b>"]
+    D --> E["<b>Expand snippets<br/><i>optional</i></b>"]
 ```
 
 - **Transcribe:** a speech model like Parakeet or Whisper turns your voice into text. I use Parakeet Ultra.
