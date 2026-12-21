@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.10"
-# dependencies = ["pillow"]
-# ///
 """Prepare an image for link previews: optional ratio change (crop or pad) and optional downscale.
 
 Run: uv run scripts/og_image.py INPUT [-o OUTPUT] [--ratio 1:1 --mode crop|pad] [--max-width N] [--max-kb N]
