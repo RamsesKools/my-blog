@@ -2,6 +2,7 @@
 date: 2026-07-15
 categories:
   - Tools
+image: assets/pre-commit-og.jpg
 tags:
   - Tools
   - DevOps

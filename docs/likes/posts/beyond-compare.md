@@ -1,5 +1,6 @@
 ---
 date: 2026-07-08
+image: assets/scootersoftware_team-og.jpg
 tags:
   - Tools
 ---

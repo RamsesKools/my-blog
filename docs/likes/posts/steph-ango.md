@@ -1,5 +1,6 @@
 ---
 date: 2026-05-12
+image: assets/wilderness-kepano-og.jpg
 tags:
   - People
 ---

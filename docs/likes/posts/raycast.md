@@ -1,5 +1,6 @@
 ---
 date: 2026-06-02
+image: assets/raycast-logo-og.jpg
 tags:
   - Tools
 ---

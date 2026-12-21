@@ -1,6 +1,7 @@
 ---
 date: 2026-07-28
 slug: gitops-ai-agents
+image: assets/gitops-ai-agents-architecture-og.jpg
 tags:
   - DevOps
   - AI

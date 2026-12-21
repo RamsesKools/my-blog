@@ -1,6 +1,7 @@
 ---
 date: 2026-08-04
 slug: ai-agents-data-analysis
+image: assets/ai-agents-data-analysis-architecture-og.jpg
 tags:
   - AI
   - Workflow

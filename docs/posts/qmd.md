@@ -65,7 +65,7 @@ Everything runs locally. No data leaves your machine.
 It is MIT licensed: meaning everyone is free to use it, even for commercial purposes.
 It has been in development for only 5 months now and already racked up 24K Github stars.
 
-![QMD architecture](https://raw.githubusercontent.com/tobi/qmd/main/assets/qmd-architecture.png)
+![QMD architecture](/assets/qmd-architecture.png)
 
 Under the hood it combines three search techniques:
 

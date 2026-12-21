@@ -85,8 +85,9 @@ def main() -> int:
     p.add_argument("--quality", type=int, default=85)
     a = p.parse_args()
 
-    img = Image.open(a.input)
-    img = img.convert("RGB")
+    img = Image.open(a.input).convert("RGBA")
+    flat = Image.new("RGBA", img.size, "white")
+    img = Image.alpha_composite(flat, img).convert("RGB")
 
     if a.ratio:
         rw, rh = (float(x) for x in a.ratio.split(":"))
