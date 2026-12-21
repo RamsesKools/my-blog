@@ -40,7 +40,9 @@ def crop_to_ratio(img: Image.Image, ratio: float, anchor: str) -> Image.Image:
     return img.crop((left, top, left + new_w, top + new_h))
 
 
-def pad_to_ratio(img: Image.Image, ratio: float, color: tuple[int, int, int]) -> Image.Image:
+def pad_to_ratio(
+    img: Image.Image, ratio: float, color: tuple[int, int, int]
+) -> Image.Image:
     w, h = img.size
     if w / h > ratio:
         new_w, new_h = w, round(w / ratio)
@@ -57,27 +59,57 @@ def encode(img: Image.Image, quality: int) -> bytes:
     return buf.getvalue()
 
 
-def shrink_to_size(img: Image.Image, max_bytes: int, quality: int) -> tuple[Image.Image, int, bytes]:
+def shrink_to_size(
+    img: Image.Image, max_bytes: int, quality: int
+) -> tuple[Image.Image, int, bytes]:
     data = encode(img, quality)
     while len(data) > max_bytes and quality > 60:
         quality -= 5
         data = encode(img, quality)
     while len(data) > max_bytes and img.width > 200:
-        img = img.resize((round(img.width * 0.9), round(img.height * 0.9)), Image.LANCZOS)
+        img = img.resize(
+            (round(img.width * 0.9), round(img.height * 0.9)), Image.LANCZOS
+        )
         data = encode(img, quality)
     return img, quality, data
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("input", type=Path)
-    p.add_argument("-o", "--output", type=Path, help="default: docs/assets/<stem>-og.jpg")
-    p.add_argument("--ratio", help="target aspect ratio W:H, e.g. 1:1 or 1.91:1 (omit to keep)")
-    p.add_argument("--mode", choices=["crop", "pad"], default="pad", help="how to reach the ratio (default: pad)")
-    p.add_argument("--anchor", choices=list(ANCHORS), default="center", help="crop mode: which part to keep")
-    p.add_argument("--pad-color", default="auto", help="pad mode: 'auto' (most prevalent color), a name, or hex like #ffffff")
-    p.add_argument("--max-width", type=int, help="downscale if wider than this (omit to keep)")
-    p.add_argument("--max-kb", type=int, help="shrink quality, then size, until under this (omit to keep)")
+    p.add_argument(
+        "-o", "--output", type=Path, help="default: docs/assets/<stem>-og.jpg"
+    )
+    p.add_argument(
+        "--ratio", help="target aspect ratio W:H, e.g. 1:1 or 1.91:1 (omit to keep)"
+    )
+    p.add_argument(
+        "--mode",
+        choices=["crop", "pad"],
+        default="pad",
+        help="how to reach the ratio (default: pad)",
+    )
+    p.add_argument(
+        "--anchor",
+        choices=list(ANCHORS),
+        default="center",
+        help="crop mode: which part to keep",
+    )
+    p.add_argument(
+        "--pad-color",
+        default="auto",
+        help="pad mode: 'auto' (most prevalent color), a name, or hex like #ffffff",
+    )
+    p.add_argument(
+        "--max-width", type=int, help="downscale if wider than this (omit to keep)"
+    )
+    p.add_argument(
+        "--max-kb",
+        type=int,
+        help="shrink quality, then size, until under this (omit to keep)",
+    )
     p.add_argument("--quality", type=int, default=85)
     a = p.parse_args()
 
@@ -91,11 +123,17 @@ def main() -> int:
         if a.mode == "crop":
             img = crop_to_ratio(img, ratio, a.anchor)
         else:
-            color = dominant_color(img) if a.pad_color == "auto" else ImageColor.getrgb(a.pad_color)
+            color = (
+                dominant_color(img)
+                if a.pad_color == "auto"
+                else ImageColor.getrgb(a.pad_color)
+            )
             img = pad_to_ratio(img, ratio, color)
 
     if a.max_width and img.width > a.max_width:
-        img = img.resize((a.max_width, round(img.height * a.max_width / img.width)), Image.LANCZOS)
+        img = img.resize(
+            (a.max_width, round(img.height * a.max_width / img.width)), Image.LANCZOS
+        )
 
     quality = a.quality
     data = encode(img, quality)
@@ -105,7 +143,10 @@ def main() -> int:
     out = a.output or Path("docs/assets") / f"{a.input.stem}-og.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
-    print(f"{out}: {img.width}x{img.height}, quality {quality}, {len(data) / 1024:.0f} KB", file=sys.stderr)
+    print(
+        f"{out}: {img.width}x{img.height}, quality {quality}, {len(data) / 1024:.0f} KB",
+        file=sys.stderr,
+    )
     return 0
 
 

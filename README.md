@@ -1,5 +1,7 @@
 # my-blog
 
+[![CI](https://github.com/RamsesKools/my-blog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RamsesKools/my-blog/actions/workflows/ci.yml)
+
 A personal blog where I write about things I build, learn, and think about.
 Topics (will) range from:
 
@@ -34,6 +36,18 @@ Small hand-rolled features, each opt-in or scoped to specific pages rather than 
 - Tag filter (`docs/assets/tag-filter.js`) — click a tag pill on the blog/likes overview page to filter the post table; deselect all tags to show everything again.
 - Link preview (`docs/assets/link-preview.js`) — hovering an internal link shows a card previewing the linked post, built from the content up to its `<!-- more -->` marker. See [Post excerpts and the hover preview](#post-excerpts-and-the-hover-preview).
 - Image zoom (`docs/assets/image-zoom.js`) — click-to-zoom lightbox for a single image. Opt in per image by adding `{: .zoomable }` after the Markdown image (uses the `attr_list` extension), rather than applying it to every image on the site. Close with Escape, a click on the backdrop, a click on the enlarged image, or the × button.
+
+## Development checks
+
+Checks run through [pre-commit](https://pre-commit.com), installed in the uv env.
+
+```bash
+uv sync
+uv run pre-commit install
+uv run pre-commit run --all-files
+```
+
+The `CI` workflow runs the hooks on the changed files of each PR and on all files every Monday, plus `mkdocs build --strict` and the Open Graph check.
 
 ## Deployment
 

@@ -30,11 +30,11 @@ I'm certainly not the first to set things up this way, but I think it's nice for
 
 | Tool | Role |
 | --- | --- |
-| [MkDocs Material](https://squidfunnel.github.io/mkdocs-material/) | Static site generator with a blog plugin |
+| [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) | Static site generator with a blog plugin |
 | [uv](https://docs.astral.sh/uv/) | Python package manager (`pyproject.toml` + `uv.lock`) |
 | [GitHub Pages](https://pages.github.com/) | Public hosting (free, connected to my own domain) |
 | [GitHub Actions](https://docs.github.com/en/actions) | CI/CD for public deployments |
-| [Dagu](https://dagu.readthedocs.io/) | Task runner on my homeserver for preview deployments |
+| [Dagu](https://docs.dagu.sh/) | Task runner on my homeserver for preview deployments |
 | [nginx](https://nginx.org/) docker container | Serves the preview site |
 
 MkDocs Material deserves a special mention.
@@ -61,7 +61,7 @@ flowchart TB
 ### Preview
 
 Every commit I push to `main` gets picked up automatically.
-A [Dagu](https://dagu.readthedocs.io/) DAG on my homeserver polls the repo every 5 minutes.
+A [Dagu](https://docs.dagu.sh/) DAG on my homeserver polls the repo every 5 minutes.
 When it detects new commits, it pulls and runs `mkdocs build`.
 The output lands in a `site/` directory that nginx serves as static files, exposed through Traefik at [blog-preview.ramseskools.nl](https://blog-preview.ramseskools.nl).
 

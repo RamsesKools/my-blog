@@ -16,7 +16,14 @@ Dependencies are managed with `uv` (see `pyproject.toml` / `uv.lock`). Run mkdoc
 - `uv run mkdocs serve` — local dev server with live reload (drafts are visible because `draft_on_serve: true` is set on both blog plugins).
 - `uv run mkdocs build` — produce `site/`. This is what both deployment targets run.
 
-There are no tests, linters, or formatters configured in this repo.
+Checks are managed with [pre-commit](https://pre-commit.com), installed in the uv env:
+
+- `uv sync` then `uv run pre-commit install` — run the hooks before every commit (config: `.pre-commit-config.yaml`).
+- `uv run pre-commit run --all-files` — run every hook on the whole repo.
+
+Hooks: whitespace and file hygiene, YAML/TOML/JSON validity, large files (5 MB), ruff, markdownlint, actionlint, lychee (external links), `scripts/check_frontmatter.py` (post `date`, `tags`, `<!-- more -->`, `image` exists) and `scripts/check_image_size.py` (images max 1 MB).
+The `CI` workflow runs them on changed files for each PR and on all files every Monday, next to `mkdocs build --strict` and the OG check.
+There are no tests configured in this repo.
 
 ## Architecture
 
@@ -118,7 +125,7 @@ uv run scripts/og_image.py docs/assets/in.jpg --max-width 1080 --max-kb 800
 - `--mode pad` adds borders (`--pad-color auto` uses the most prevalent color, or pass a name or hex), `--mode crop` cuts away the sides or top (`--anchor center|top|bottom|left|right`).
 - Wide text-heavy images get tiny when padded to a square, so check the result.
 
-The `Check OG tags` PR workflow (`scripts/check_og.py`, run after `uv run mkdocs build`) fails on a missing `og:description`, a missing image file, or an image over 5 MB.
+The `CI` workflow (`scripts/check_og.py`, run after `mkdocs build --strict`) fails on a missing `og:description`, a missing image file, or an image over 5 MB.
 It warns about the default image, images over 1 MB, and very wide or tall ratios (outside 1:2 to 2:1).
 
 ### Title logos

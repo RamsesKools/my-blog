@@ -57,8 +57,8 @@ OVERVIEW_PLACEHOLDER = re.compile(r"<!-- overview:(.+?) -->")
 
 WORDS_PER_MINUTE = 265
 EXCERPT_LENGTH_HINT = 600  # plain-text characters; just a build-time nudge,
-                            # actual visual cutoff is handled client-side in
-                            # link-preview.js (real layout, not a guess)
+# actual visual cutoff is handled client-side in
+# link-preview.js (real layout, not a guess)
 
 _FRONTMATTER_RE = re.compile(r"^---\n.*?\n---\n", re.DOTALL)
 _HEADING_RE = re.compile(r"^#{1,6}[ \t].*$", re.MULTILINE)
@@ -151,7 +151,10 @@ def _hex(rgb: tuple[float, float, float]) -> str:
 
 
 def _luminance(hex_color: str) -> float:
-    r, g, b = (c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in _rgb(hex_color))
+    r, g, b = (
+        c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+        for c in _rgb(hex_color)
+    )
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
@@ -200,11 +203,20 @@ def on_config(config: Any, **__: Any) -> None:
         dark_text = tag_spec.get("dark_text", derived_text)
         dark_border = tag_spec.get("dark_border") or _HEX_RE.sub(dark_text, border)
         if _contrast(dark_text, dark_bg) < _MIN_CONTRAST:
-            log.warning("Tag %r dark colors fail WCAG AA contrast (%.1f)", tag_name, _contrast(dark_text, dark_bg))
-        dark_lines.append(_tag_rule(f'[data-md-color-scheme="slate"] {sel}', dark_bg, dark_text, dark_border))
+            log.warning(
+                "Tag %r dark colors fail WCAG AA contrast (%.1f)",
+                tag_name,
+                _contrast(dark_text, dark_bg),
+            )
+        dark_lines.append(
+            _tag_rule(
+                f'[data-md-color-scheme="slate"] {sel}', dark_bg, dark_text, dark_border
+            )
+        )
 
     # Store generated CSS in config.extra for use in on_post_build
     config.setdefault("extra", {})["tags_css"] = "\n".join(css_lines + dark_lines)
+
 
 on_config.mkdocs_priority = 100  # type: ignore[attr-defined]  # run early, before other plugins
 
@@ -218,12 +230,12 @@ def on_files(_files: Any, *, config: Any, **__: Any) -> None:
         extensions=config.get("markdown_extensions", []),
         extension_configs=config.get("mdx_configs") or {},
     )
-    for _name, plugin in config["plugins"].items():
+    for plugin in config["plugins"].values():
         posts = getattr(getattr(plugin, "blog", None), "posts", None)
         if posts is None:
             continue
         blog_dir = getattr(getattr(plugin, "config", None), "blog_dir", None)
-        is_likes = (blog_dir == "likes")
+        is_likes = blog_dir == "likes"
         for post in posts:
             date = getattr(getattr(post, "config", None), "date", None)
             created = getattr(date, "created", None)
@@ -258,7 +270,7 @@ def on_files(_files: Any, *, config: Any, **__: Any) -> None:
             (_likes_posts if is_likes else _blog_posts).append(entry)
 
     preview = {
-        f'/{p["url"]}': {
+        f"/{p['url']}": {
             "title": p["title"],
             "date": p["date"].strftime("%Y-%m-%d"),
             "tags": p["tags"],
@@ -277,6 +289,7 @@ def on_files(_files: Any, *, config: Any, **__: Any) -> None:
 
     _post_preview_json = json.dumps(preview)
 
+
 on_files.mkdocs_priority = -75  # type: ignore[attr-defined]  # run after blog plugin (priority -50)
 
 
@@ -293,6 +306,7 @@ def on_post_build(config: Any, **__: Any) -> None:
     preview_path = site_dir / "assets" / "post-preview.json"
     preview_path.parent.mkdir(parents=True, exist_ok=True)
     preview_path.write_text(_post_preview_json)
+
 
 on_post_build.mkdocs_priority = -100  # type: ignore[attr-defined]  # run after all other processing
 
@@ -318,7 +332,7 @@ def _render_rows(posts: list[dict[str, Any]]) -> str:
             f'<a class="likes-row" href="/{p["url"]}">'
             f'<span class="likes-title">{p["title"]}</span>'
             f'<span class="likes-date">{date_str}</span>'
-            f'</a>'
+            f"</a>"
         )
     return '<div class="likes-list">\n' + "\n".join(rows) + "\n</div>"
 
@@ -351,7 +365,8 @@ def _render_tag_index(posts: list[dict[str, Any]]) -> str:
         )
         draft_marker = (
             ' <span class="tag-filter-draft-marker" title="Draft">Draft</span>'
-            if p["draft"] else ""
+            if p["draft"]
+            else ""
         )
         rows.append(
             f'<div class="tag-filter-row" data-tags="{tags_attr}">'
@@ -359,14 +374,18 @@ def _render_tag_index(posts: list[dict[str, Any]]) -> str:
             f'<span class="tag-filter-meta">'
             f'<span class="tag-filter-tags">{pills}</span>'
             f'<span class="tag-filter-date">{date_str}</span>'
-            f'</span>'
-            f'</div>'
+            f"</span>"
+            f"</div>"
         )
 
-    list_html = '<div class="tag-filter-list" data-tag-filter-list>\n' + "\n".join(rows) + "\n</div>"
+    list_html = (
+        '<div class="tag-filter-list" data-tag-filter-list>\n'
+        + "\n".join(rows)
+        + "\n</div>"
+    )
     empty_html = (
         '<p class="tag-filter-empty" data-tag-filter-empty style="display:none">'
-        'No posts match the selected tags.</p>'
+        "No posts match the selected tags.</p>"
     )
 
     return f'<div class="tag-filter" data-tag-filter>\n{cloud}\n{list_html}\n{empty_html}\n</div>'
@@ -378,15 +397,20 @@ def on_page_markdown(markdown: str, page: Any, **__: Any) -> str:
         body = _LEADING_H1_RE.sub("", markdown, count=1)
         description = _truncate(_first_paragraph(body), DESCRIPTION_MAX_LENGTH)
     if description:
-        page.meta["description"] = html.escape(html.unescape(str(description)), quote=True)
+        page.meta["description"] = html.escape(
+            html.unescape(str(description)), quote=True
+        )
 
     if page.file.src_path in ("blog/index.md", "likes/index.md"):
+
         def replace_tag_index(m: Match[str]) -> str:
             key = m.group(1)
             return _render_tag_index(_blog_posts if key == "blog" else _likes_posts)
+
         return TAG_INDEX_PLACEHOLDER.sub(replace_tag_index, markdown)
 
     if page.file.src_path == "index.md":
+
         def replace_overview(m: Match[str]) -> str:
             key = m.group(1).strip()
             if key == "latest-posts":
@@ -394,6 +418,7 @@ def on_page_markdown(markdown: str, page: Any, **__: Any) -> str:
             if key == "latest-likes":
                 return _render_rows(_latest_groups(_likes_posts))
             return m.group(0)
+
         return OVERVIEW_PLACEHOLDER.sub(replace_overview, markdown)
 
     return markdown
@@ -438,7 +463,9 @@ def _image_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
-def on_page_context(context: dict[str, Any], *, page: Any, config: Any, **__: Any) -> dict[str, Any]:
+def on_page_context(
+    context: dict[str, Any], *, page: Any, config: Any, **__: Any
+) -> dict[str, Any]:
     meta = page.meta or {}
     rel = str(meta.get("image") or DEFAULT_OG_IMAGE).strip("/")
     size = _image_size(Path(config["docs_dir"]) / rel)
@@ -446,6 +473,7 @@ def on_page_context(context: dict[str, Any], *, page: Any, config: Any, **__: An
         "image": f"{config['site_url'].rstrip('/')}/{rel}",
         "width": size[0] if size else None,
         "height": size[1] if size else None,
-        "alt": meta.get("image_alt") or (config["site_name"] if page.is_homepage else page.title),
+        "alt": meta.get("image_alt")
+        or (config["site_name"] if page.is_homepage else page.title),
     }
     return context

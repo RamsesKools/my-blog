@@ -86,7 +86,7 @@ The result: edit `AGENTS.md` once, commit, and all three agents pick it up on th
 ## AGENTS.md standardization
 
 The file format at the center of this is [AGENTS.md](https://agents.md/), an open standard for agent instructions.
-It has genuinely become the standard: over 60,000 open-source projects have adopted it, and in December 2025 OpenAI contributed it to the newly formed [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-agentic-ai-foundation) under the Linux Foundation, alongside Anthropic's [MCP](https://modelcontextprotocol.io/).
+It has genuinely become the standard: over 60,000 open-source projects have adopted it, and in December 2025 OpenAI contributed it to the newly formed [Agentic AI Foundation](https://aaif.io) under the Linux Foundation, alongside Anthropic's [MCP](https://modelcontextprotocol.io/).
 Codex, Copilot, Cursor, and most other coding agents read it natively.
 
 Claude Code is the notable holdout: it still wants a `CLAUDE.md` (tracked in [anthropics/claude-code#6235](https://github.com/anthropics/claude-code/issues/6235)).
