@@ -7,7 +7,7 @@ tags:
 
 # <img src="/assets/kepano-logo.svg" alt="Steph Ango logo" style="height:1em; vertical-align:middle; display:inline;"> Steph Ango
 
-CEO of [Obsidian](https://obsidian.md), writer and entrepeneur. Also known by his nickname Kepano.
+CEO of [Obsidian](https://obsidian.md), writer and entrepreneur. Also known by his nickname Kepano.
 
 <!-- more -->
 

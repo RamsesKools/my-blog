@@ -124,6 +124,9 @@ uv run scripts/og_image.py docs/assets/in.jpg --max-width 1080 --max-kb 800
 - `--mode pad` adds borders (`--pad-color auto` uses the most prevalent color, or pass a name or hex), `--mode crop` cuts away the sides or top (`--anchor center|top|bottom|left|right`).
 - Wide text-heavy images get tiny when padded to a square, so check the result.
 
+The `Check OG tags` PR workflow (`scripts/check_og.py`, run after `uv run mkdocs build`) fails on a missing `og:description`, a missing image file, or an image over 5 MB.
+It warns about the default image, images over 1 MB, and very wide or tall ratios (outside 1:2 to 2:1).
+
 ### Title logos
 
 Where possible, give every post an inline logo in its title, especially under `docs/likes/posts/`.

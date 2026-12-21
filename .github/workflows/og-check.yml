@@ -1,0 +1,23 @@
+name: Check Open Graph tags
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  og-check:
+    name: Check OG tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Build site
+        run: uv run mkdocs build
+
+      - name: Check OG tags
+        run: uv run python scripts/check_og.py site
