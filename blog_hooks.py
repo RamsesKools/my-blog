@@ -37,6 +37,7 @@ formatting in the hover-card preview.
 """
 
 import colorsys
+import html
 import json
 import posixpath
 import re
@@ -372,11 +373,12 @@ def _render_tag_index(posts: list[dict[str, Any]]) -> str:
 
 
 def on_page_markdown(markdown: str, page: Any, **__: Any) -> str:
-    if not page.meta.get("description"):
+    description = page.meta.get("description")
+    if not description:
         body = _LEADING_H1_RE.sub("", markdown, count=1)
         description = _truncate(_first_paragraph(body), DESCRIPTION_MAX_LENGTH)
-        if description:
-            page.meta["description"] = description
+    if description:
+        page.meta["description"] = html.escape(html.unescape(str(description)), quote=True)
 
     if page.file.src_path in ("blog/index.md", "likes/index.md"):
         def replace_tag_index(m: Match[str]) -> str:

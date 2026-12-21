@@ -1,4 +1,5 @@
 ---
+description: "I'm an AI and data engineer in Amersfoort, Netherlands, working as a Senior AI Engineer at Future Facts."
 hide:
   - navigation
 image: assets/futurefacts-logo.jpg
