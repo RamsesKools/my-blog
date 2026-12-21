@@ -6,6 +6,8 @@ MkDocs hook that:
 3. Injects latest-posts and latest-likes sections into docs/index.md
 4. Writes a post-preview JSON file (title/excerpt HTML/tags/readtime per post,
    keyed by URL) for the hover-card link preview in docs/assets/link-preview.js
+5. Fills in a missing `description:` from the page's first paragraph and
+   exposes the Open Graph image (url, size, alt) to overrides/main.html
 
 For docs/blog/index.md and docs/likes/index.md, use a single-line placeholder:
 
@@ -38,6 +40,7 @@ import colorsys
 import json
 import posixpath
 import re
+import struct
 from math import ceil
 from pathlib import Path
 from re import Match
@@ -68,6 +71,10 @@ _MD_SYMBOLS_RE = re.compile(r"[#*_>`~|]")
 _WHITESPACE_RE = re.compile(r"\s+")
 _MORE_MARKER_RE = re.compile(r"<!--\s*more\s*-->")
 _LEADING_H1_RE = re.compile(r"\A\s*#[ \t][^\n]*\n+")
+
+DESCRIPTION_MAX_LENGTH = 200
+DEFAULT_OG_IMAGE = "assets/og-default.jpg"
+_BLOCK_SKIP_RE = re.compile(r"^(#|!|<|[-*+]\s|\d+\.\s|```|\||!!!|\?\?\?|\{)")
 
 _blog_posts: list[dict[str, Any]] = []
 _likes_posts: list[dict[str, Any]] = []
@@ -365,6 +372,12 @@ def _render_tag_index(posts: list[dict[str, Any]]) -> str:
 
 
 def on_page_markdown(markdown: str, page: Any, **__: Any) -> str:
+    if not page.meta.get("description"):
+        body = _LEADING_H1_RE.sub("", markdown, count=1)
+        description = _truncate(_first_paragraph(body), DESCRIPTION_MAX_LENGTH)
+        if description:
+            page.meta["description"] = description
+
     if page.file.src_path in ("blog/index.md", "likes/index.md"):
         def replace_tag_index(m: Match[str]) -> str:
             key = m.group(1)
@@ -382,3 +395,55 @@ def on_page_markdown(markdown: str, page: Any, **__: Any) -> str:
         return OVERVIEW_PLACEHOLDER.sub(replace_overview, markdown)
 
     return markdown
+
+
+def _first_paragraph(markdown_text: str) -> str:
+    text = _CODE_FENCE_RE.sub("\n\n", markdown_text)
+    for block in re.split(r"\n\s*\n", text):
+        block = block.strip()
+        if block and not _BLOCK_SKIP_RE.match(block):
+            plain = _plain_text(block)
+            if plain:
+                return plain
+    return ""
+
+
+def _truncate(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.") + "..."
+
+
+def _image_size(path: Path) -> tuple[int, int] | None:
+    """Read pixel size from a PNG or JPEG header (stdlib only)."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", data[i + 2 : i + 4])[0]
+    return None
+
+
+def on_page_context(context: dict[str, Any], *, page: Any, config: Any, **__: Any) -> dict[str, Any]:
+    meta = page.meta or {}
+    rel = str(meta.get("image") or DEFAULT_OG_IMAGE).strip("/")
+    size = _image_size(Path(config["docs_dir"]) / rel)
+    context["og"] = {
+        "image": f"{config['site_url'].rstrip('/')}/{rel}",
+        "width": size[0] if size else None,
+        "height": size[1] if size else None,
+        "alt": meta.get("image_alt") or (config["site_name"] if page.is_homepage else page.title),
+    }
+    return context

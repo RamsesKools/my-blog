@@ -109,7 +109,8 @@ Always check the rendered hover preview locally before publishing: run `uv run m
 The image defaults to `docs/assets/og-default.jpg`.
 Override it per post with `image: assets/<name>.jpg` in the frontmatter (JPEG or PNG, path relative to `docs/`).
 Do this whenever the post contains a good image; `image` is excluded from the Metadata sidebar.
-The description comes from the optional `description:` frontmatter field.
+The description comes from the `description:` frontmatter field, or else the page's first paragraph (cut at 200 characters with `...`) via `blog_hooks.py`.
+Image width, height and alt are filled in automatically; set `image_alt:` in the frontmatter to override the alt text (default is the page title).
 
 Aim for a 1:1 aspect ratio, at least 1080 px wide, and under 1 MB (hard platform limit is about 5 MB).
 `scripts/og_image.py` prepares an image; ratio change and downscaling are both optional, so skip them when the image would become unreadable:
