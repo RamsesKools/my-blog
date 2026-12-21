@@ -17,7 +17,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
 
       - name: Build site
-        run: uv run mkdocs build
+        run: uv run --frozen mkdocs build
 
       - name: Check OG tags
-        run: uv run python scripts/check_og.py site
+        run: uv run --frozen python scripts/check_og.py site
