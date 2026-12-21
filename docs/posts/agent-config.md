@@ -123,7 +123,7 @@ There is a small ecosystem forming around the same idea:
 - [agentsync](https://github.com/dallay/agentsync) is a CLI that symlinks configs, skills, and MCP definitions from a central `.agents/` directory into each tool's location.
 - [ruler](https://github.com/intellectronica/ruler) merges rule files from a `.ruler/` directory and distributes them to 30+ agents with one `ruler apply`.
 - [Kaushik Gopal's aikado setup](https://kau.sh/blog/agents-md/) is another take on the symlink approach: one personal repo that every tool's config path points back to.
-- [This dev.to post](https://dev.to/opensite/how-to-sync-ai-coding-agent-skills-across-every-platform-one-repo-zero-copy-paste-ba0) even syncs skills to cloud agents via browser automation, because there is no API for it.
+- [This dev.to post](https://dev.to/jordanhudgens/how-to-sync-ai-coding-agent-skills-across-every-platform-one-repo-zero-copy-paste-ba0) even syncs skills to cloud agents via browser automation, because there is no API for it.
 
 That list also shows how immature this space still is.
 Everyone is inventing their own bridge between the same handful of tools.
