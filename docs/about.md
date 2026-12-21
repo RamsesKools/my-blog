@@ -1,7 +1,7 @@
 ---
 hide:
   - navigation
-image: assets/futurefacts-logo-og.jpg
+image: assets/futurefacts-logo.jpg
 ---
 
 # About
