@@ -103,6 +103,14 @@ Every post and page that should get a hover-card preview needs a `<!-- more -->`
 
 Always check the rendered hover preview locally before publishing: run `uv run mkdocs serve`, hover an internal link to the new post/page, and confirm the card looks right (not overflowing, nothing look broken).
 
+### Link preview image
+
+`overrides/main.html` adds Open Graph and Twitter tags to every page, so shared links (Teams, WhatsApp, Slack) show a preview card.
+The image defaults to `docs/assets/og-default.jpg` (1200x630).
+Override it per post with `image: assets/<name>.jpg` in the frontmatter (JPEG or PNG, ideally 1200x630, path relative to `docs/`).
+Do this whenever the post contains a good image; `image` is excluded from the Metadata sidebar.
+The description comes from the optional `description:` frontmatter field.
+
 ### Title logos
 
 Where possible, give every post an inline logo in its title, especially under `docs/likes/posts/`.

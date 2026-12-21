@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {% set site = config.site_url | trim("/") %}
+  {% set image = (page.meta.image if page.meta and page.meta.image else "assets/og-default.jpg") | trim("/") %}
+  {% set description = (page.meta.description if page.meta and page.meta.description else config.site_description) %}
+  <meta property="og:type" content="{{ 'article' if page.meta and page.meta.date else 'website' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ page.title if page.title and not page.is_homepage else config.site_name }}">
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ site }}/{{ image }}">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}

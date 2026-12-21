@@ -99,7 +99,7 @@
                         </div>
                       </li>
                     {% endif %}
-                    {% set exclude_keys = ["date", "categories", "tags", "slug", "draft", "authors", "links", "readtime", "hide", "title", "description", "template", "icon"] %}
+                    {% set exclude_keys = ["date", "categories", "tags", "slug", "draft", "authors", "links", "readtime", "hide", "title", "description", "template", "icon", "image"] %}
                     {% if page.meta.rating %}
                       {% set rating = page.meta.rating | int %}
                       {% set stars = rating / 2 %}

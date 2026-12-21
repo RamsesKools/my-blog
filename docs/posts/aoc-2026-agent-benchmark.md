@@ -1,5 +1,6 @@
 ---
 date: 2026-12-21
+image: assets/aoc-2026-og-light.jpg
 tags:
   - AI
 ---
