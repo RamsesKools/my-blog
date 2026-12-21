@@ -100,10 +100,22 @@ Always check the rendered hover preview locally before publishing: run `uv run m
 ### Link preview image
 
 `overrides/main.html` adds Open Graph and Twitter tags to every page, so shared links (Teams, WhatsApp, Slack) show a preview card.
-The image defaults to `docs/assets/og-default.jpg` (1200x630).
-Override it per post with `image: assets/<name>.jpg` in the frontmatter (JPEG or PNG, ideally 1200x630, path relative to `docs/`).
+The image defaults to `docs/assets/og-default.jpg`.
+Override it per post with `image: assets/<name>.jpg` in the frontmatter (JPEG or PNG, path relative to `docs/`).
 Do this whenever the post contains a good image; `image` is excluded from the Metadata sidebar.
 The description comes from the optional `description:` frontmatter field.
+
+Aim for a 1:1 aspect ratio, at least 1080 px wide, and under 1 MB (hard platform limit is about 5 MB).
+`scripts/og_image.py` prepares an image; ratio change and downscaling are both optional, so skip them when the image would become unreadable:
+
+```bash
+uv run scripts/og_image.py docs/assets/in.jpg --ratio 1:1 --mode pad --pad-color auto -o docs/assets/in-og.jpg
+uv run scripts/og_image.py docs/assets/in.jpg --ratio 1:1 --mode crop --anchor left
+uv run scripts/og_image.py docs/assets/in.jpg --max-width 1080 --max-kb 800
+```
+
+- `--mode pad` adds borders (`--pad-color auto` uses the most prevalent color, or pass a name or hex), `--mode crop` cuts away the sides or top (`--anchor center|top|bottom|left|right`).
+- Wide text-heavy images get tiny when padded to a square, so check the result.
 
 ### Title logos
 
