@@ -1,5 +1,6 @@
 ---
 date: 2026-08-31
+image: assets/peon-ping-large.png
 slug: peon-ping
 tags:
   - Tools

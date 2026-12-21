@@ -1,5 +1,6 @@
 ---
 date: 2026-12-10
+image: assets/opensuperwhisper-large.png
 slug: opensuperwhisper
 tags:
   - Tools
