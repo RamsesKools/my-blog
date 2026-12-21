@@ -826,6 +826,12 @@ body,
     margin-left: auto;
 }
 
+/* Opt-in rounded corners via {: .rounded } after a Markdown image. */
+.md-typeset img.rounded,
+.link-preview-excerpt.md-typeset img.rounded {
+    border-radius: 12px;
+}
+
 /* Click-to-zoom images (docs/assets/image-zoom.js). Opt-in only, via
    {: .zoomable } after a Markdown image - not applied site-wide. */
 .md-typeset img.zoomable {
