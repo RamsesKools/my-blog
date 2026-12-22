@@ -44,7 +44,7 @@ repos:
     hooks:
       - id: lychee
         types: [markdown]
-        args: [--no-progress, --root-dir=docs, --exclude=blog-preview\.ramseskools\.nl, --exclude=^https://ramseskools\.nl/logo-generator\.html, --exclude=RamsesKools/my-blog/actions/workflows/ci\.yml, --scheme=https, --scheme=http, "--accept=100..=103,200..=299,403,429", --max-retries=2, --timeout=20]
+        args: [--no-progress, --root-dir=docs, --exclude=blog-preview\.ramseskools\.nl, --exclude=RamsesKools/my-blog/actions/workflows/ci\.yml, --scheme=https, --scheme=http, "--accept=100..=103,200..=299,403,429", --max-retries=2, --timeout=20]
 
   - repo: local
     hooks:
