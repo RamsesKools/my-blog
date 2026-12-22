@@ -1,5 +1,6 @@
 ---
 date: 2026-07-15
+image: assets/uv.png
 tags:
   - Tools
 ---

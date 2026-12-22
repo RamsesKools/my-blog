@@ -1,5 +1,6 @@
 ---
 date: 2026-10-30
+image: assets/orca-large.png
 slug: orca
 tags:
   - Tools

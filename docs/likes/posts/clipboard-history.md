@@ -1,6 +1,7 @@
 ---
 date: 2026-07-22
 slug: clipboard-history
+image: assets/windows-logo.png
 tags:
   - Tools
 ---

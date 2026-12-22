@@ -1,6 +1,8 @@
 ---
+description: "Letting an AI agent query your data needs a safe connection and enough context about what the data means."
 date: 2026-08-04
 slug: ai-agents-data-analysis
+image: assets/ai-agents-data-analysis-architecture-og.jpg
 tags:
   - AI
   - Workflow

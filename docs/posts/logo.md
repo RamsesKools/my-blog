@@ -42,7 +42,7 @@ Raster formats like PNG are fine for export, but the source of truth should alwa
 ## A logo generator
 
 Rather than hand-tweaking SVG paths, I decided to write a tool to generate the logo for me.
-After an afternoon of tinkering I had a [logo generator](https://ramseskools.nl/logo-generator.html) that fit my needs and let me fine-tune every property: colors, font, box sizes, corner radius, stroke width, alignment, padding.
+After an afternoon of tinkering I had a logo generator that fit my needs and let me fine-tune every property: colors, font, box sizes, corner radius, stroke width, alignment, padding.
 
 The generator gave me a live preview and export to SVG, PNG, or a YAML snippet for my config.
 From the same generator I could produce my `[R|K]` logo, but also page-titles in the same style: `[Ramses|Kools]`, `[home|server]`, `[logo|generator]`, and so on.

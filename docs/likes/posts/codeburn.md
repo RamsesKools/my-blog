@@ -1,6 +1,7 @@
 ---
 date: 2026-08-31
 slug: codeburn
+image: assets/codeburn.png
 tags:
   - Tools
   - AI

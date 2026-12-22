@@ -1,4 +1,5 @@
 ---
+description: "My personal website with thoughts, ideas and writings, plus a list of things I like."
 hide:
   - toc
 ---

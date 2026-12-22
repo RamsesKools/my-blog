@@ -1,5 +1,6 @@
 ---
 date: 2026-07-08
+image: assets/beyondcompare-logo-512.png
 tags:
   - Tools
 ---

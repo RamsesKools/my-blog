@@ -1,12 +1,13 @@
 ---
 date: 2026-05-12
+image: assets/wilderness-kepano-og.jpg
 tags:
   - People
 ---
 
 # <img src="/assets/kepano-logo.svg" alt="Steph Ango logo" style="height:1em; vertical-align:middle; display:inline;"> Steph Ango
 
-CEO of [Obsidian](https://obsidian.md), writer and entrepeneur. Also known by his nickname Kepano.
+CEO of [Obsidian](https://obsidian.md), writer and entrepreneur. Also known by his nickname Kepano.
 
 <!-- more -->
 

@@ -94,7 +94,6 @@ My setup:
 - Complex multi-session work that can't be completed in one session is tackled via an approach called [`/wayfinder`](https://www.aihero.dev/skills-wayfinder)
 - I've built a custom modification to this skill and a tool to visualize the `wayfinder-map` beautifully: <https://github.com/RamsesKools/wayfinder-maps>
 
-
 ## Where this is going
 
 I will keep automating my own job, now it is just through the use of AI agents instead of handwritten scripts.

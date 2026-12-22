@@ -1,0 +1,61 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: \.(svg|excalidraw|drawio)$
+      - id: end-of-file-fixer
+        exclude: \.(svg|excalidraw|drawio)$
+      - id: mixed-line-ending
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-toml
+      - id: check-json
+        exclude: ^\.vscode/
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+        files: ^(docs/.*|README)\.md$
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/lycheeverse/lychee
+    rev: lychee-v0.24.2
+    hooks:
+      - id: lychee
+        types: [markdown]
+        args: [--no-progress, --root-dir=docs, --exclude=blog-preview\.ramseskools\.nl, --exclude=zenztech\.com, --exclude=RamsesKools/my-blog/actions/workflows/ci\.yml, --scheme=https, --scheme=http, "--accept=100..=103,200..=299,403,429", --max-retries=2, --timeout=20]
+
+  - repo: local
+    hooks:
+      - id: check-frontmatter
+        name: check post frontmatter
+        entry: uv run --frozen python scripts/check_frontmatter.py
+        language: system
+        files: ^docs/.*\.md$
+      - id: check-image-size
+        name: check image size (max 1 MB)
+        entry: uv run --frozen python scripts/check_image_size.py --max-kb=1024
+        language: system
+        types: [image]
+        exclude: \.svg$

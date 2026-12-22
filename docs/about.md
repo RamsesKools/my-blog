@@ -1,6 +1,8 @@
 ---
+description: "I'm an AI and data engineer in Amersfoort, Netherlands, working as a Senior AI Engineer at Future Facts."
 hide:
   - navigation
+image: assets/futurefacts-logo.jpg
 ---
 
 # About
@@ -8,7 +10,7 @@ hide:
 ## Ramses Kools
 
 I'm an AI and data engineer based in Amersfoort, Netherlands.
-I currently work as a **Senior AI Engineer** at [Future Facts](https://futurefacts.nl), a data and AI consultancy that is part of the Hot ITem Groep, which in turn is part of [Conclusion](https://www.conclusion.com/en-nl/intelligence).
+I currently work as a **Senior AI Engineer** at [Future Facts](https://futurefacts.nl), a data and AI consultancy that is part of the Hot ITem Groep, which in turn is part of [Conclusion](https://www.conclusion.com/en-nl/).
 
 My background is a bit unusual for someone in this field. <!-- more -->
 I studied Chemistry at the University of Amsterdam and completed a Bachelor's and Master's degree.

@@ -86,7 +86,7 @@ The result: edit `AGENTS.md` once, commit, and all three agents pick it up on th
 ## AGENTS.md standardization
 
 The file format at the center of this is [AGENTS.md](https://agents.md/), an open standard for agent instructions.
-It has genuinely become the standard: over 60,000 open-source projects have adopted it, and in December 2025 OpenAI contributed it to the newly formed [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-agentic-ai-foundation) under the Linux Foundation, alongside Anthropic's [MCP](https://modelcontextprotocol.io/).
+It has genuinely become the standard: over 60,000 open-source projects have adopted it, and in December 2025 OpenAI contributed it to the newly formed [Agentic AI Foundation](https://aaif.io) under the Linux Foundation, alongside Anthropic's [MCP](https://modelcontextprotocol.io/).
 Codex, Copilot, Cursor, and most other coding agents read it natively.
 
 Claude Code is the notable holdout: it still wants a `CLAUDE.md` (tracked in [anthropics/claude-code#6235](https://github.com/anthropics/claude-code/issues/6235)).
@@ -123,7 +123,7 @@ There is a small ecosystem forming around the same idea:
 - [agentsync](https://github.com/dallay/agentsync) is a CLI that symlinks configs, skills, and MCP definitions from a central `.agents/` directory into each tool's location.
 - [ruler](https://github.com/intellectronica/ruler) merges rule files from a `.ruler/` directory and distributes them to 30+ agents with one `ruler apply`.
 - [Kaushik Gopal's aikado setup](https://kau.sh/blog/agents-md/) is another take on the symlink approach: one personal repo that every tool's config path points back to.
-- [This dev.to post](https://dev.to/opensite/how-to-sync-ai-coding-agent-skills-across-every-platform-one-repo-zero-copy-paste-ba0) even syncs skills to cloud agents via browser automation, because there is no API for it.
+- [This dev.to post](https://dev.to/jordanhudgens/how-to-sync-ai-coding-agent-skills-across-every-platform-one-repo-zero-copy-paste-ba0) even syncs skills to cloud agents via browser automation, because there is no API for it.
 
 That list also shows how immature this space still is.
 Everyone is inventing their own bridge between the same handful of tools.

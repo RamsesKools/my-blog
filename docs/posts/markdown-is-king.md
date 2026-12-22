@@ -84,7 +84,7 @@ When the next tool comes along, your writing comes with you.
 ## Tools I use with Markdown
 
 - Notes and writing: [[obsidian]].
-- Documentation and this blog: [MkDocs Material](https://squidfunnel.github.io/mkdocs-material/), see [[blog-infrastructure|how this blog is built]].
+- Documentation and this blog: [MkDocs Material](https://squidfunk.github.io/mkdocs-material/), see [[blog-infrastructure|how this blog is built]].
 - Presentations: [Marp](https://marp.app/) and [Slidev](https://sli.dev/).
 - Searching my notes: [[qmd]].
 

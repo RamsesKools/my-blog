@@ -7,3 +7,9 @@ dependencies = [
 name = "my-blog"
 requires-python = ">=3.11"
 version = "0.1.0"
+
+[dependency-groups]
+dev = [
+    "pillow>=13.0.0",
+    "pre-commit>=4.7.0",
+]

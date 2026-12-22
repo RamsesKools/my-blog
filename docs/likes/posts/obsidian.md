@@ -1,5 +1,6 @@
 ---
 date: 2026-05-12
+image: assets/obsidian-logo-og.jpg
 tags:
   - Tools
 ---

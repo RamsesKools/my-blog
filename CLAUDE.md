@@ -16,7 +16,14 @@ Dependencies are managed with `uv` (see `pyproject.toml` / `uv.lock`). Run mkdoc
 - `uv run mkdocs serve` — local dev server with live reload (drafts are visible because `draft_on_serve: true` is set on both blog plugins).
 - `uv run mkdocs build` — produce `site/`. This is what both deployment targets run.
 
-There are no tests, linters, or formatters configured in this repo.
+Checks are managed with [pre-commit](https://pre-commit.com), installed in the uv env:
+
+- `uv sync` then `uv run pre-commit install` — run the hooks before every commit (config: `.pre-commit-config.yaml`).
+- `uv run pre-commit run --all-files` — run every hook on the whole repo.
+
+Hooks: whitespace and file hygiene, YAML/TOML/JSON validity, large files (5 MB), ruff, markdownlint, actionlint, lychee (external links), `scripts/check_frontmatter.py` (post `date`, `tags`, `<!-- more -->`, `image` exists) and `scripts/check_image_size.py` (images max 1 MB).
+The `CI` workflow runs them on changed files for each PR and on all files every Monday, next to `mkdocs build --strict` and the OG check.
+There are no tests configured in this repo.
 
 ## Architecture
 
@@ -102,6 +109,30 @@ Every post and page that should get a hover-card preview needs a `<!-- more -->`
 - If a page has no `<!-- more -->` marker, the *entire* page becomes the excerpt and a build warning is logged — always add the marker rather than rely on that fallback.
 
 Always check the rendered hover preview locally before publishing: run `uv run mkdocs serve`, hover an internal link to the new post/page, and confirm the card looks right (not overflowing, nothing look broken).
+
+### Link preview image
+
+`overrides/main.html` adds Open Graph and Twitter tags to every page, so shared links (Teams, WhatsApp, Slack) show a preview card.
+The image defaults to `docs/assets/og-default.jpg`.
+Override it per post with `image: assets/<name>.jpg` in the frontmatter (JPEG or PNG, path relative to `docs/`).
+Do this whenever the post contains a good image; `image` is excluded from the Metadata sidebar.
+The description comes from the `description:` frontmatter field, or else the page's first paragraph (cut at 200 characters with `...`) via `blog_hooks.py`.
+Image width, height and alt are filled in automatically; set `image_alt:` in the frontmatter to override the alt text (default is the page title).
+
+Aim for a 1:1 aspect ratio, at least 1080 px wide, and under 1 MB (hard platform limit is about 5 MB).
+`scripts/og_image.py` prepares an image; ratio change and downscaling are both optional, so skip them when the image would become unreadable:
+
+```bash
+uv run scripts/og_image.py docs/assets/in.jpg --ratio 1:1 --mode pad --pad-color auto -o docs/assets/in-og.jpg
+uv run scripts/og_image.py docs/assets/in.jpg --ratio 1:1 --mode crop --anchor left
+uv run scripts/og_image.py docs/assets/in.jpg --max-width 1080 --max-kb 800
+```
+
+- `--mode pad` adds borders (`--pad-color auto` uses the most prevalent color, or pass a name or hex), `--mode crop` cuts away the sides or top (`--anchor center|top|bottom|left|right`).
+- Wide text-heavy images get tiny when padded to a square, so check the result.
+
+The `CI` workflow (`scripts/check_og.py`, run after `mkdocs build --strict`) fails on a missing `og:description`, a missing image file, or an image over 5 MB.
+It warns about the default image, images over 1 MB, and very wide or tall ratios (outside 1:2 to 2:1).
 
 ### Title logos
 
